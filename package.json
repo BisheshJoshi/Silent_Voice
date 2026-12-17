@@ -1,0 +1,18 @@
+{
+  "name": "silent-voice",
+  "version": "0.1.0",
+  "description": "Mouth a phrase and your device says it. Learns your own phrases, in any language, in the browser.",
+  "type": "module",
+  "license": "MIT",
+  "exports": "./site/engine/index.js",
+  "scripts": {
+    "start": "npx --yes serve site",
+    "test": "node --test tests/engine.test.mjs",
+    "bench": "node tests/bench.mjs",
+    "build": "node scripts/vendor.mjs"
+  },
+  "devDependencies": {
+    "@mediapipe/face_mesh": "0.4.1633559619",
+    "@fontsource-variable/rethink-sans": "5.3.1"
+  }
+}

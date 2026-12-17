@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Silent Voice</title>
+<meta name="description" content="Mouth a phrase without making a sound and your phone says it out loud. It learns your own phrases, in any language, and the video never leaves your device.">
+<meta name="theme-color" content="#ff6b5e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="start">
+  <canvas id="hero" aria-hidden="true"></canvas>
+  <div class="intro">
+    <h1>Silent Voice</h1>
+    <p>Move your lips without making a sound, and your phone says the words. You teach it your own phrases, in any language.</p>
+    <button id="go" class="solid">Turn on the camera</button>
+    <p class="small" id="startNote">The video is read on this device and never sent or saved. This is an early experiment, so don't rely on it in an emergency.</p>
+  </div>
+</main>
+
+<main id="app" hidden>
+  <section id="stage" aria-label="Camera">
+    <video id="video" playsinline muted></video>
+    <canvas id="overlay" aria-hidden="true"></canvas>
+    <p id="status" role="status">Starting the camera</p>
+    <div class="corner">
+      <button id="pause" aria-pressed="false">Pause</button>
+      <button id="openSettings">Settings</button>
+    </div>
+    <canvas id="strip" aria-hidden="true"></canvas>
+  </section>
+
+  <section id="speak">
+    <div id="said" aria-live="assertive">
+      <p id="line">Teach it a phrase to begin.</p>
+      <div id="choices"></div>
+    </div>
+    <div class="row">
+      <button id="hold" hidden>Hold while you mouth it</button>
+      <button id="wrong" hidden>That's wrong</button>
+    </div>
+    <div class="head"><h2>Your phrases</h2><button id="add" class="solid">Add a phrase</button></div>
+    <p id="score" class="small"></p>
+    <ul id="list"></ul>
+  </section>
+
+  <section id="teach" hidden>
+    <p class="small" id="teachCount"></p>
+    <h2 id="teachText"></h2>
+    <p id="teachHelp">Mouth it the way you normally would, with no sound. Close your mouth and stay still for a moment after each one.</p>
+    <ol id="takes"></ol>
+    <div class="row">
+      <button id="teachHold">Hold while you mouth it</button>
+      <button id="undo">Undo last</button>
+      <button id="done" class="solid">Done</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="addBox" aria-labelledby="addTitle">
+  <form id="addForm">
+    <h2 id="addTitle">Add a phrase</h2>
+    <label for="text">What should it say?</label>
+    <input id="text" maxlength="80" autocomplete="off" required>
+    <div id="ideas"></div>
+    <p class="small">Longer phrases are easier to tell apart than single words.</p>
+    <div class="row"><button type="button" data-close>Cancel</button><button class="solid">Next</button></div>
+  </form>
+</dialog>
+
+<dialog id="phraseBox" aria-labelledby="phraseTitle">
+  <h2 id="phraseTitle"></h2>
+  <div class="stack">
+    <button id="play">Hear it</button>
+    <button id="more">Teach it more takes</button>
+    <button id="record">Record a real voice for this</button>
+    <button id="unrecord" hidden>Go back to the phone's voice</button>
+    <button id="remove">Delete this phrase</button>
+  </div>
+  <p class="small" id="recordNote">A recording is useful if the phone has no voice for your language, or if you want it to sound like you.</p>
+  <button data-close class="solid">Close</button>
+</dialog>
+
+<dialog id="wrongBox" aria-labelledby="wrongTitle">
+  <h2 id="wrongTitle">What did you mouth?</h2>
+  <div id="wrongList" class="stack"></div>
+  <button data-close>It wasn't anything</button>
+</dialog>
+
+<dialog id="settings" aria-labelledby="setTitle">
+  <h2 id="setTitle">Settings</h2>
+  <label for="strict">How sure it must be before speaking</label>
+  <input id="strict" type="range" min="0.7" max="1.4" step="0.05">
+  <div class="ends"><span>Speaks easily</span><span>Very careful</span></div>
+  <label for="sense">How small a movement it notices</label>
+  <input id="sense" type="range" min="0.6" max="1.8" step="0.1">
+  <div class="ends"><span>Big only</span><span>Tiny</span></div>
+  <label for="voice">Voice</label>
+  <select id="voice"></select>
+  <div class="stack">
+    <button id="export">Save a backup file</button>
+    <button id="import">Load a backup file</button>
+    <button id="wipe">Delete everything</button>
+  </div>
+  <input id="file" type="file" accept="application/json,.json" hidden>
+  <p class="small" id="setNote">Backups hold your phrases and mouth movements. They don't include video or voice recordings.</p>
+  <button data-close class="solid">Close</button>
+</dialog>
+
+<script src="vendor/face_mesh/face_mesh.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

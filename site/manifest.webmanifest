@@ -1,0 +1,16 @@
+{
+  "name": "Silent Voice",
+  "short_name": "Silent Voice",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ff6b5e",
+  "theme_color": "#ff6b5e",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+node_modules
+.DS_Store
+package-lock.json
+site/vendor/face_mesh/*
+!site/vendor/face_mesh/LICENSE
+site/vendor/fonts/*.woff2
